@@ -1,0 +1,22 @@
+services:
+  # Stock turbo — exhausts inotify watches
+  bug:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    privileged: true
+    environment:
+      - TURBO_TELEMETRY_DISABLED=1
+      - INOTIFY_LIMIT=100
+
+  # Patched turbo — skips gitignored dirs during inotify setup
+  with-fix:
+    build:
+      context: .
+      dockerfile: Dockerfile.with-fix
+      additional_contexts:
+        turbo-source: ../turborepo
+    privileged: true
+    environment:
+      - TURBO_TELEMETRY_DISABLED=1
+      - INOTIFY_LIMIT=500
